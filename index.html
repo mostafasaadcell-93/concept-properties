@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concept Properties</title>
+<meta name="description" content="Concept Properties is a Lebanese real estate agency that helps value-seeking buyers, sellers and tenants achieve superior results. Apartments, villas, land and offices for sale and rent.">
+<meta name="theme-color" content="#c8343a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Concept Properties">
+<meta property="og:title" content="Concept Properties | Buy, rent and sell in Lebanon">
+<meta property="og:description" content="Apartments, villas, land and offices across Beirut and Mount Lebanon. Book a viewing in a few taps.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Nunito:wght@700;800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" as="image" href="assets/media/hero-terrace.webp" fetchpriority="high">
+<script>
+  (function () {
+    var h = document.documentElement; h.classList.add("js");
+    var seen = false;
+    try { seen = sessionStorage.getItem("cp-intro") === "1"; } catch (e) {}
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!seen && !still) h.classList.add("show-intro");
+    var lang = "en";
+    try { lang = localStorage.getItem("cp-lang") === "ar" ? "ar" : "en"; } catch (e) {}
+    if (lang === "ar") {
+      h.lang = "ar"; h.dir = "rtl";
+      var f = document.createElement("link"); f.rel = "stylesheet"; f.id = "ar-fonts";
+      f.href = "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Readex+Pro:wght@300;400;600&display=swap";
+      document.head.appendChild(f);
+    }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  "name": "Concept Properties",
+  "description": "A real estate agency that helps value-seeking buyers, sellers and tenants achieve superior results.",
+  "founder": { "@type": "Person", "name": "Naji Mounayer" },
+  "telephone": "+9613276426",
+  "areaServed": ["Beirut", "Mount Lebanon"],
+  "sameAs": ["https://instagram.com/najimounayer_conceptproperties", "https://instagram.com/concept_properties"]
+}
+</script>
+<script>
+  /* Visit counter: Vercel Web Analytics, loaded only on the live site (enable Analytics in the Vercel project) */
+  if (!/claude\.ai|claudeusercontent|localhost|127\.0\.0\.1/.test(location.hostname)) {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    var va = document.createElement("script"); va.defer = true; va.src = "/_vercel/insights/script.js"; document.head.appendChild(va);
+  }
+</script>
+</head>
+<body>
+
+<!-- The roof from the Concept logo, reused as a drawing everywhere -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="roof" viewBox="0 0 120 40">
+    <path d="M6 37 L60 6 L114 37" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M27 25 V9 H37 V19" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- Opening intro: the roof draws, the name rises under it, the red panel lifts -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-logo">
+    <svg class="intro-roof" viewBox="0 0 120 40"><path d="M6 37 L60 6 L114 37" pathLength="1"/><path d="M27 25 V9 H37 V19" pathLength="1"/></svg>
+    <span class="intro-word">Concept</span>
+    <span class="intro-sub">Properties</span>
+  </div>
+  <p class="intro-skip">Tap to skip</p>
+</div>
+
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" href="#home" data-go="home" aria-label="Concept Properties, home">
+      <span class="logo"><svg class="logo-roof" aria-hidden="true"><use href="#roof"/></svg><span class="logo-word">Concept</span><span class="logo-sub">Properties</span></span>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#home" data-go="home" data-tab="home">Home</a>
+      <a href="#properties" data-go="properties" data-tab="properties">Properties</a>
+      <a href="#about" data-go="about" data-tab="about">About us</a>
+      <a href="#contact" data-go="contact" data-tab="contact">Contact us</a>
+    </nav>
+    <div class="bar-tools">
+      <a class="saved-link" href="#saved" data-go="saved" aria-label="Saved properties">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1Z"/></svg>
+        <span data-saved-count>0</span>
+      </a>
+      <button class="lang" type="button" data-lang-toggle lang="ar">عربي</button>
+      <a class="btn red small" href="#list" data-go="list">List your property</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HOME ================= -->
+  <section class="view" id="view-home" aria-label="Home">
+    <div class="hero">
+      <div class="hero-photo" data-img="hero-terrace" data-eager></div>
+      <div class="hero-shade"></div>
+      <div class="shell hero-inner">
+        <p class="hero-kicker">Concept Properties · Lebanon</p>
+        <h1 class="hero-title">Find the place<br>that fits your life.</h1>
+        <p class="hero-lead">We help value-seeking buyers, sellers and tenants achieve superior results, from Beirut to the mountains.</p>
+      </div>
+      <div class="shell search-wrap">
+        <form class="search" data-search aria-label="Search properties">
+          <div class="deal-tabs" role="tablist" aria-label="What are you looking for">
+            <button type="button" role="tab" data-deal="sale" aria-selected="true">Buy</button>
+            <button type="button" role="tab" data-deal="rent" aria-selected="false">Rent</button>
+            <button type="button" role="tab" data-deal="list" aria-selected="false">Sell or rent out</button>
+          </div>
+          <div class="search-fields">
+            <label class="sf" for="s-type"><span>Property type</span><select id="s-type" name="type" data-type-options></select></label>
+            <label class="sf" for="s-area"><span>Location</span><select id="s-area" name="region" data-region-options></select></label>
+            <label class="sf" for="s-budget"><span>Max budget</span><select id="s-budget" name="budget" data-budget-options></select></label>
+            <button class="btn red" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search</span></button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section class="band shell" aria-labelledby="latest-title">
+      <div class="head-row">
+        <div>
+          <h2 class="title" id="latest-title">Latest listings</h2>
+          <p class="muted">Fresh from our feed, ready for viewings this week.</p>
+        </div>
+        <a class="link" href="#properties" data-go="properties">View all properties</a>
+      </div>
+      <div class="grid" data-latest></div>
+    </section>
+
+    <section class="help" aria-labelledby="help-title">
+      <div class="help-photo frame" data-img="flower-terrace"></div>
+      <div class="help-copy">
+        <h2 class="title" id="help-title">Whichever side of the deal you're on</h2>
+        <div class="help-list">
+          <article>
+            <h3>Buying</h3>
+            <p>Apartments, villas and land, shortlisted to your budget and the way you live. We negotiate so you pay the right price.</p>
+            <a class="link" href="#properties" data-go="buy">Browse homes for sale</a>
+          </article>
+          <article>
+            <h3>Renting</h3>
+            <p>Furnished and unfurnished homes across Beirut and Mount Lebanon, with viewings booked around your schedule.</p>
+            <a class="link" href="#properties" data-go="rent">Browse homes for rent</a>
+          </article>
+          <article>
+            <h3>Selling or renting out</h3>
+            <p>We price it right, photograph it well and put it in front of the right buyers and tenants, then handle the viewings.</p>
+            <a class="link" href="#list" data-go="list">List your property</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="spotlight" aria-labelledby="spot-title" data-spotlight></section>
+
+    <section class="list-band" id="list" aria-labelledby="list-title">
+      <div class="shell band list-grid">
+        <div class="list-copy">
+          <svg class="list-roof" aria-hidden="true"><use href="#roof"/></svg>
+          <h2 class="title" id="list-title">Selling or renting out?</h2>
+          <p class="lead">Tell us about your property in one minute. Naji's team will call you to visit, agree on the price and start the marketing.</p>
+          <ul class="ticks">
+            <li>A visit and a price recommendation before anything is signed</li>
+            <li>Professional photos and listings across our channels</li>
+            <li>Viewings and negotiation handled for you</li>
+          </ul>
+        </div>
+        <div class="list-card">
+          <div data-list-slot></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band shell map-band" aria-labelledby="map-title">
+      <div class="map-grid">
+        <div class="map-copy">
+          <h2 class="title" id="map-title">Where we work</h2>
+          <p class="muted">Our listings run from Beirut along the coast to Keserwan and up into the Metn hills.</p>
+          <ul class="map-legend" data-map-legend></ul>
+          <p class="fine-note">Pins are approximate. Exact addresses are shared when you book a viewing.</p>
+        </div>
+        <div class="map-wrap" data-map></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================= PROPERTIES ================= -->
+  <section class="view" id="view-properties" aria-labelledby="props-title" hidden>
+    <div class="page-head">
+      <div class="shell">
+        <h1 class="title xl" id="props-title">Properties</h1>
+        <p class="lead">Apartments, villas, land and offices for sale and rent.</p>
+      </div>
+    </div>
+    <div class="filterbar">
+      <div class="shell filters" data-filters></div>
+    </div>
+    <div class="shell band tight">
+      <p class="count" data-count aria-live="polite"></p>
+      <div class="grid" data-results></div>
+    </div>
+  </section>
+
+  <!-- ================= LISTING ================= -->
+  <section class="view" id="view-listing" hidden>
+    <div class="shell">
+      <a class="back" href="#properties" data-go="properties"><span aria-hidden="true">←</span> All properties</a>
+    </div>
+    <div class="shell" data-mosaic></div>
+    <div class="shell listing" data-listing></div>
+    <section class="shell band" aria-labelledby="similar-title">
+      <h2 class="title" id="similar-title">You may also like</h2>
+      <div class="grid" data-similar></div>
+    </section>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="view" id="view-about" aria-labelledby="about-title" hidden>
+    <div class="page-head photo">
+      <div class="page-head-photo" data-img="sea-living"></div>
+      <div class="shell">
+        <h1 class="title xl" id="about-title">About us</h1>
+        <p class="lead">A real estate agency led by Naji Mounayer, built around results for the people we represent.</p>
+      </div>
+    </div>
+    <div class="shell band about-intro">
+      <div class="about-quote">
+        <svg class="about-roof" aria-hidden="true"><use href="#roof"/></svg>
+        <p>Concept Properties helps value-seeking buyers, sellers and tenants achieve superior results.</p>
+      </div>
+      <div class="prose">
+        <p>Concept Properties is a Lebanese real estate agency led by entrepreneur Naji Mounayer. We represent apartments, villas, land and offices across Beirut and Mount Lebanon, for sale and for rent.</p>
+        <p>Every listing is visited, photographed and presented with the facts that matter up front: price, location and what makes it special. When you are ready, we book the viewing, negotiate on your behalf and stay with you until the keys change hands.</p>
+        <p class="sig"><strong>Naji Mounayer</strong><span>Concept Properties</span></p>
+      </div>
+    </div>
+    <div class="services-band">
+      <div class="shell band">
+        <h2 class="title">What we do</h2>
+        <div class="services">
+          <article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36M10 40V22l14-11 14 11v18M20 40V28h8v12"/></svg><h3>Sales</h3><p>Homes, villas and land for buyers who want value, not just a listing.</p></article>
+          <article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22a8 8 0 1 1 7.7 10H18v4h-4v4H8v-6l8.6-8.6A8 8 0 0 1 14 22ZM24 18h.01"/></svg><h3>Rentals</h3><p>Furnished and unfurnished apartments, matched to your budget and dates.</p></article>
+          <article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V12h20v28M28 20h12v20M14 18h8M14 25h8M14 32h8M33 27h3M33 33h3M4 40h40"/></svg><h3>Commercial</h3><p>Offices and shops for businesses that need the right address.</p></article>
+          <article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34c7-6 14-6 18-2s11 4 18-2M10 26l8-10 6 6 8-12 8 12"/></svg><h3>Land</h3><p>Plots with clear zoning and pricing, for building or investing.</p></article>
+        </div>
+      </div>
+    </div>
+    <div class="shell band" aria-labelledby="sell-steps">
+      <h2 class="title" id="sell-steps">How we sell or rent out your property</h2>
+      <ol class="steps">
+        <li><h3>Tell us about it</h3><p>Send us the basics on WhatsApp or through the form.</p></li>
+        <li><h3>We visit and price it</h3><p>We see the property and recommend a price backed by the market.</p></li>
+        <li><h3>We market it</h3><p>Photos, a clear listing and promotion across our Instagram and Facebook.</p></li>
+        <li><h3>Viewings and offers</h3><p>We qualify buyers and tenants, run the viewings and negotiate.</p></li>
+        <li><h3>Closing</h3><p>We stay with you through the paperwork until the deal is done.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="view" id="view-contact" aria-labelledby="contact-title" hidden>
+    <div class="page-head">
+      <div class="shell">
+        <h1 class="title xl" id="contact-title">Contact us</h1>
+        <p class="lead">Book a viewing, ask about a listing, or list your own property.</p>
+      </div>
+    </div>
+    <div class="shell band contact-grid">
+      <div class="contact-info">
+        <div>
+          <h2 class="title m">Call or WhatsApp</h2>
+          <p class="big-num" data-phone></p>
+          <div class="mini" data-phone-actions></div>
+        </div>
+        <div>
+          <h2 class="title m">Follow our listings</h2>
+          <ul class="socials" data-socials></ul>
+        </div>
+        <div class="contact-note">
+          <h2 class="title m">Selling or renting out?</h2>
+          <p class="muted">Send us your property's details and we'll call you back.</p>
+          <a class="btn line" href="#list" data-go="list">List your property</a>
+        </div>
+      </div>
+      <div class="form-card">
+        <h2 class="title m">Book a viewing</h2>
+        <p class="muted">Choose a property and a time. Your request opens in WhatsApp, ready to send.</p>
+        <div data-form-slot="contact"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell foot">
+    <div class="foot-brand">
+      <span class="logo light"><svg class="logo-roof" aria-hidden="true"><use href="#roof"/></svg><span class="logo-word">Concept</span><span class="logo-sub">Properties</span></span>
+      <p>Helping value-seeking buyers, sellers and tenants achieve superior results.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#home" data-go="home">Home</a>
+      <a href="#properties" data-go="properties">Properties</a>
+      <a href="#about" data-go="about">About us</a>
+      <a href="#contact" data-go="contact">Contact us</a>
+      <a href="#list" data-go="list">List your property</a>
+    </nav>
+    <div class="foot-contact" data-foot-contact></div>
+  </div>
+  <div class="shell fine">© <span data-year>2026</span> Concept Properties. Lebanon.</div>
+</footer>
+
+<dialog class="sheet" id="viewingSheet" aria-labelledby="sheet-title">
+  <div class="sheet-inner">
+    <div class="sheet-top">
+      <h2 class="title m" id="sheet-title">Book a viewing</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </button>
+    </div>
+    <div data-form-slot="sheet"></div>
+  </div>
+</dialog>
+
+<div class="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+  <button class="icon-btn lb-close" type="button" data-lb-close aria-label="Close photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+  <button class="lb-nav prev" type="button" data-lb-prev aria-label="Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2L4 8l6 6" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+  <button class="lb-nav next" type="button" data-lb-next aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2l6 6-6 6" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</div>
+
+<a class="fab" data-wa-general target="_blank" rel="noopener" aria-label="Chat with Concept Properties on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+</a>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
